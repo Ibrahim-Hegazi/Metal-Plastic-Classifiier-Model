@@ -133,7 +133,7 @@ function render(data) {
     const fill = el("div");
     bar.append(fill);
     card.append(bar, el("div", "meta", `${pct(m.confidence)} confident · ${m.time_ms} ms on ${data.device.toUpperCase()}`));
-    requestAnimationFrame(() => { fill.style.width = pct(m.confidence); });
+    setTimeout(() => { fill.style.width = pct(m.confidence); }, 30);   // next tick, so the bar animates from 0 (also works in background tabs)
     return card;
   }));
 

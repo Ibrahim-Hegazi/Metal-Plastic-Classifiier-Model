@@ -28,7 +28,7 @@ Files: `config.py` (every hyper-parameter), `train_models.py` (runner, skip/resu
 - torchvision models: label smoothing 0.1, and *fresh* random crop / flip / mild colour jitter every epoch (the stage-06 copies are fixed files that can be memorised); the saved epoch is the one with the lowest validation **loss**, a steadier signal than accuracy on 245 images;
 - YOLO: its built-in augmentation kept but made realistic (no colour-inverting RandAugment policy, no erasing boxes, milder colour jitter and crop). Ultralytics 8.4 has no label-smoothing option, so that one regulariser applies to the torchvision models only.
 
-The previous run is kept in `10 Outputs/_baseline_v1` for comparison (delete it when no longer needed).
+The v1 numbers quoted below come from the earlier run (its files have since been deleted). A complete rerun of the v2 recipe from scratch reproduced the same saved epochs and accuracies.
 
 **Idempotent**
 - A finished model whose recipe and data are unchanged is **skipped**.
@@ -45,9 +45,9 @@ The previous run is kept in `10 Outputs/_baseline_v1` for comparison (delete it 
 
 | Model | Val acc v1 -> v2 | Saved epoch (v2) | Epochs run (v2, early stop) | Time (v2) |
 |---|---|---|---|---|
-| YOLO11n-cls | 97.96% -> 98.37% | 5 | 13 | 105 s |
-| ResNet18 | 98.37% -> 99.59% | 11 | 19 | 183 s |
-| EfficientNet-B0 | 99.59% -> 99.18% | 11 | 19 | 277 s |
+| YOLO11n-cls | 97.96% -> 98.37% | 5 | 13 | 117 s |
+| ResNet18 | 98.37% -> 99.59% | 11 | 19 | 182 s |
+| EfficientNet-B0 | 99.59% -> 99.18% | 11 | 19 | 280 s |
 
 Validation accuracy did not drop for any model beyond one image (0.4 points). These numbers were used to pick each model's saved epoch, so they are slightly optimistic. The honest comparison is on the untouched test split in stage 08.
 

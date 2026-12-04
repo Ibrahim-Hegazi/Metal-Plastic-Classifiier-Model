@@ -29,16 +29,16 @@ Files: `config.py`, `predictors.py` (loads any model behind one interface), `eva
 
 | Rank | Model | Test accuracy (95% CI) | Errors | Size | GPU / CPU ms per image |
 |---|---|---|---|---|---|
-| 1 | EfficientNet-B0 | 97.1% (94.2-98.6%) | 7 | 16.3 MB | 12.9 / 17.7 |
-| 2 | ResNet18 | 95.1% (91.6-97.2%) | 12 | 44.8 MB | 5.1 / 20.0 |
-| 3 | YOLO11n-cls | 94.3% (90.6-96.6%) | 14 | 3.2 MB | 7.6 / 9.2 |
+| 1 | EfficientNet-B0 | 97.1% (94.2-98.6%) | 7 | 16.3 MB | 14.1 / 22.5 |
+| 2 | ResNet18 | 95.1% (91.6-97.2%) | 12 | 44.8 MB | 5.3 / 22.5 |
+| 3 | YOLO11n-cls | 94.3% (90.6-96.6%) | 14 | 3.2 MB | 7.2 / 8.9 |
 
-(Recipe v2, see `07 Model Training`. The first recipe scored 97.1 / 94.7 / 93.9%; the difference is 0-2 images per model, i.e. noise. The old reports are in `10 Outputs/_baseline_v1/reports`.)
+(Recipe v2, see `07 Model Training`. The first recipe scored 97.1 / 94.7 / 93.9%; the difference is 0-2 images per model, i.e. noise. Timings vary a little from run to run; the accuracies are reproducible.)
 
 **What the results say**
 - Test scores are 2-4 points below validation. Part of that is normal (the best epoch was picked on validation) and 245 images is a small set, so the confidence intervals overlap and the ranking is not conclusive.
 - ResNet18 and YOLO call 11 plastic items "metal" but almost never the reverse; EfficientNet-B0 is much more balanced (1 and 6 errors).
-- 18 of the 21 images that any model gets wrong are labelled plastic in the Kaggle set, and several look mislabeled or ambiguous (crumpled foil-like wrappers, a dark green glass bottle, a transparent tub). 5 images are missed by all three models, up from 2 before regularisation: the remaining errors are shared by every model, which points at the data rather than at any one model. Label quality, not model choice, is probably the limit now.
+- 18 of the 21 images that any model gets wrong are labelled plastic in the Kaggle set. Looking at `misclassified_gallery.png`: most are shiny, metallised plastic packaging (snack wrappers, a foil-like pouch) that genuinely looks like metal, plus a black tub and a wipes container; one crumpled silver sheet labelled plastic resembles aluminium foil and may be mislabelled; and one image labelled metal (a close-up of blue cans filling the frame) is called plastic by all three models, a real model error. 5 images are missed by all three models, up from 2 before regularisation: the remaining errors are shared by every model, which points at the data (hard visual cases and some label noise) rather than at any one model.
 
 **Overfitting check** (`check_overfitting.py`, writes `overfitting_check.md` and `learning_curves.png`): compares accuracy and loss on train (original images only), validation and test, and plots the learning curves.
 

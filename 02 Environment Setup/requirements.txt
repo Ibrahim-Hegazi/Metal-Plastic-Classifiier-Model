@@ -1,0 +1,13 @@
+# torch / torchvision are NOT listed here: step3_install_packages.py installs them first from the
+# right wheel index (CUDA or CPU). Everything below is installed on top of that.
+ultralytics==8.4.226     # YOLO11 classification (pulls in opencv-python, scipy, psutil, ...)
+scikit-learn==1.9.1      # train/test split, metrics
+numpy==2.5.5
+pillow==13.0.0
+imagehash==4.3.2         # perceptual hashing to find duplicate images across datasets
+matplotlib==3.11.2       # plots, confusion matrices
+tqdm==4.70.1
+pyyaml==6.0.4
+fastapi==0.165.1         # stage 09: local web demo (API)
+uvicorn==0.55.0         # stage 09: web server that runs the FastAPI app
+python-multipart==0.0.34 # stage 09: lets FastAPI receive image uploads

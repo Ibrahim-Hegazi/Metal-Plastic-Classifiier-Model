@@ -1,0 +1,49 @@
+# =====================================================================
+# Anything that is generated, downloaded, personal to one machine, or too big for GitHub
+# stays out of the repository. Everyone rebuilds it by running the pipeline (run_pipeline.bat).
+# =====================================================================
+
+# --- Python environments and caches ---------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# --- Editor / OS files (settings.json holds a machine-specific interpreter path) ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- 01 Data: keep only its README; the zips and everything extracted from them are ignored ---
+# (the dataset zips are far above GitHub's 100 MB file limit and have their own licences)
+01 Data/*
+!01 Data/README.md
+
+# --- 02 Environment Setup: downloaded pretrained weights and anything Ultralytics downloads ---
+02 Environment Setup/pretrained_weights/
+02 Environment Setup/datasets/
+02 Environment Setup/weights/
+
+# --- 10 Outputs: trained models, reports, logs (all rebuilt by the pipeline); keep only its README ---
+10 Outputs/*
+!10 Outputs/README.md
+
+# --- stray output folders Ultralytics creates in whatever folder it is started from ---
+runs/
+datasets/
+
+# --- model files and archives anywhere else ---
+*.pt
+*.pth
+*.onnx
+*.engine
+*.zip
+*.part
+*.tmp

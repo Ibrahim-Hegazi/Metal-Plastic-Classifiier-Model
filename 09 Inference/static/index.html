@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metal vs Plastic classifier</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Metal or Plastic?</h1>
+    <p>Upload a photo of an item. Three image-classification models look at it, vote, and you get a tip for handling it responsibly.</p>
+  </header>
+
+  <main>
+    <section class="card" id="upload-card">
+      <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+        <img id="preview" alt="Preview of the selected image" hidden>
+        <div id="dropzone-hint">
+          <strong>Click to choose an image</strong> or drag it here
+          <span>JPG, PNG, WEBP or BMP, up to 10 MB</span>
+        </div>
+      </label>
+      <div class="actions">
+        <button id="classify-btn" type="button" disabled>Classify image</button>
+        <button id="reset-btn" type="button" class="secondary" hidden>Choose another</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" hidden>
+      <div class="card verdict" id="verdict">
+        <div class="verdict-label">
+          <span class="eyebrow">Final answer (majority vote)</span>
+          <span class="badge big" id="verdict-badge"></span>
+        </div>
+        <p id="verdict-detail"></p>
+        <p id="uncertain-note" class="warning" hidden></p>
+      </div>
+
+      <h2>What each model said</h2>
+      <div class="models" id="models"></div>
+
+      <div class="card advice" id="advice">
+        <h2 id="advice-title"></h2>
+        <p id="advice-summary"></p>
+        <ul id="advice-tips"></ul>
+        <p class="fact"><strong>Did you know?</strong> <span id="advice-fact"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Runs locally on this computer. Your image is not stored and is not sent anywhere.</footer>
+
+  <div id="loader" class="loader" hidden aria-live="polite" role="status">
+    <div class="loader-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <h3>Analysing your image</h3>
+      <p id="loader-step">Sending the image to the models...</p>
+      <ul class="loader-models" id="loader-models"></ul>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
